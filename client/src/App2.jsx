@@ -11,35 +11,17 @@ function App2() {
 
   async function getProducts() {
     const response = await axios.get("http://localhost:4001/products");
+    console.log(response);
     setProducts(response.data.data);
+  }
+  async function deleteProduct(productId) {
+    await axios.delete(`http://localhost:4001/products/${productId}`);
+    getProducts();
   }
 
   useEffect(() => {
     getProducts();
   }, []);
-
-  //สร้าง function สำหรับลบสินค้า/ส่ง Request เพื่อลบสินค้า
-  //---------functionนี้ กด  x  แล้วลบ หมดเลยออกจากหน้า --------------------------------------------------//
-  async function deleteProduct(id) {
-    const confirmDelete = window.confirm("ต้องการลบสินค้านี้ใช่ไหม?");
-
-    if (!confirmDelete) {
-      return;
-    }
-
-    try {
-      await axios.delete(`http://localhost:4001/products/${id}`);
-      getProducts();
-    } catch (error) {
-      console.log("เกิด error ตอนลบสินค้า:", error);
-    }
-  }
-
-  //---------functionนี้ กด  x  แล้วลบสินค้าในหน้าเว็บได้แต่ refresh แล้วข้อมูลไม่กลับมา --------------------------------------------------//
-  //   async function deleteProduct(id) {
-  //     await axios.delete(`http://localhost:4001/products/${id}`);
-  //     getProducts();
-  //   }
 
   return (
     <div className="App">
